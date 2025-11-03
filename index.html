@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Allocation Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Left: Input Section -->
+    <aside class="panel left">
+      <h2>Memory Allocation Strategies</h2>
+
+      <label>Number of Memory Blocks</label>
+      <input type="number" id="numBlocks" min="1" value="5" />
+
+      <label>Memory Block Sizes (comma-separated)</label>
+      <input type="text" id="blockSizes" value="100, 500, 200, 300, 600" placeholder="Ex: 100, 500, 200, 300, 600" />
+
+      <label>Processes (Memory Requirements)</label>
+      <input type="text" id="processSizes" value="212, 417, 112, 426" placeholder="Ex: 212, 417, 112, 426" />
+
+      <label>Quick Presets</label>
+      <div class="controls">
+        <select id="preset">
+          <option value="classic">Classic: Blocks [100,500,200,300,600], Procs [212,417,112,426]</option>
+          <option value="fragmented">Fragmented: Blocks [100,200,50,400], Procs [180,90,350,70]</option>
+          <option value="tight">Tight Fit: Blocks [120,130,140,150], Procs [120,130,140,150,10]</option>
+        </select>
+        <button id="loadPreset">Load Preset</button>
+      </div>
+
+      <label>Select Allocation Strategy</label>
+      <select id="strategy">
+        <option value="first">First Fit</option>
+        <option value="best">Best Fit</option>
+        <option value="worst">Worst Fit</option>
+      </select>
+
+      <div class="buttons">
+        <button id="runBtn">Run Simulation ▶</button>
+        <button id="resetBtn" class="ghost">Reset</button>
+      </div>
+
+      <h3>Animation Controls</h3>
+      <div class="controls">
+        <button id="playBtn">Play</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="stepBtn">Step →</button>
+        <label>Speed</label>
+        <input type="range" id="speedRange" min="0.5" max="3" step="0.1" value="1" />
+      </div>
+
+      <h3>Export</h3>
+      <div class="controls">
+        <button id="exportImg">Export Screenshot</button>
+        <button id="exportTrace">Export Trace</button>
+      </div>
+
+      <footer class="info">
+        <p><strong>Note:</strong> This visualizer shows how memory blocks are allocated to processes using different strategies. Runs fully offline.</p>
+      </footer>
+    </aside>
+
+    <!-- Center: Canvas -->
+    <main class="panel center">
+      <h2>Memory Visualization</h2>
+      <canvas id="memoryCanvas" width="1000" height="500"></canvas>
+      <div class="timeline">
+        <input type="range" id="timeSlider" min="0" max="0" value="0" />
+        <div id="timeLabel">Step: 0</div>
+      </div>
+    </main>
+
+    <!-- Right: Statistics -->
+    <aside class="panel right">
+      <h2>Allocation Results</h2>
+      <table id="resultTable">
+        <thead>
+          <tr>
+            <th>Process</th>
+            <th>Memory Needed</th>
+            <th>Allocated Block</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>Statistics</h3>
+      <div id="stats">
+        <p>Total Blocks: <span id="statBlocks">0</span></p>
+        <p>Total Processes: <span id="statProcs">0</span></p>
+        <p>Successful Allocations: <span id="statAllocated">0</span></p>
+        <p>Failed Allocations: <span id="statFailed">0</span></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Ensure only one implementation is loaded: script.js should be removed -->
+  <script src="algorithms.js"></script>
+  <script src="animation.js"></script>
+  <script src="main.js"></script> 
+</body>
+</html>
